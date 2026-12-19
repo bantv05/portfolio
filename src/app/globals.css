@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #faf9f6;
+  --color-surface-low: #f4f3f1;
+  --color-primary: #3d3b6e;
+  --color-primary-dark: #25234a;
+  --color-ink-muted: #525266;
+  --color-outline: #d8d6e2;
+  --color-outline-soft: #e6e4ee;
+  --color-accent-tint: #eceaf7;
+
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background-color: #faf9f6;
+    color: #3d3b6e;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #faf9f6;
+    color: #3d3b6e;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #3d3b6e;
+    color: #faf9f6;
+  }
+}
+
+/* Hero staggered character rise animation (matches editorial ink style) */
+@keyframes charRise {
+  0% {
+    transform: translateY(34px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.hero-char {
+  display: inline-block;
+  opacity: 0;
+  animation: charRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Scroll-triggered reveal (visible by default; smoothly animates only when below fold) */
+.scroll-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal[data-state="hidden"] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* Subtle paper grain background texture */
+.paper-grid {
+  background-image: radial-gradient(rgba(61, 59, 110, 0.055) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* L-shaped architectural corner ticks */
+.corner-ticks {
+  position: relative;
+}
+
+.corner-ticks::before,
+.corner-ticks::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  border-color: #3d3b6e;
+  transition: width 0.25s ease, height 0.25s ease;
+}
+
+.corner-ticks::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid #3d3b6e;
+  border-left: 1.5px solid #3d3b6e;
+}
+
+.corner-ticks::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid #3d3b6e;
+  border-right: 1.5px solid #3d3b6e;
+}
+
+.corner-ticks:hover::before,
+.corner-ticks:hover::after {
+  width: 16px;
+  height: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-char {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
