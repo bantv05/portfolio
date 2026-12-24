@@ -9,7 +9,7 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const [showColor, setShowColor] = useState(false);
+  const [showColor, setShowColor] = useState(true);
 
   return (
     <article className="corner-ticks group h-full border border-outline bg-surface p-5 sm:p-6 transition-colors duration-300 hover:border-primary/60 flex flex-col justify-between">

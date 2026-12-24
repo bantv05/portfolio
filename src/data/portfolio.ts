@@ -18,7 +18,7 @@ export interface ProjectItem {
 
 export const PROFILE = {
   name: "Trinh Van Ban",
-  shortLocation: "VIETNAM • NATIONWIDE",
+  shortLocation: "VIETNAM",
   locationBadge: "VIETNAM • OPEN TO RELOCATE / REMOTE",
   roleBadge: "BACKEND & FULL-STACK",
   gradBadge: "B.ENG 2026 • GPA 3.2",

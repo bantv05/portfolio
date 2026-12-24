@@ -113,13 +113,13 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Ink Portrait (5 cols — bold editorial presence) */}
+            {/* Right Editorial Portrait (5 cols — refined minimalist framing) */}
             <div className="md:col-span-5 flex justify-center md:justify-end">
               <div className="relative flex justify-center md:justify-end w-full">
                 <img
                   src={PROFILE.portraitPath}
-                  alt="Trinh Van Ban — Ink Portrait Illustration"
-                  className="h-auto w-auto max-h-[530px] max-w-full object-contain mix-blend-multiply select-none"
+                  alt="Trinh Van Ban — Editorial Portrait"
+                  className="h-auto w-auto max-h-[400px] sm:max-h-[430px] max-w-full object-contain border border-outline/80 select-none"
                 />
               </div>
             </div>
