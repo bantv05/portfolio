@@ -332,7 +332,7 @@ export default function HomePage() {
                       className="inline-flex items-center gap-2 hover:underline"
                     >
                       <Phone className="h-3.5 w-3.5" />
-                      {PROFILE.phone}
+                      {PROFILE.phoneDisplay}
                     </a>
                   </li>
                   <li>
